@@ -19,7 +19,7 @@ const userSchema = new mongose.Schema({
         type: String,
         required: true
     },
-    hasAtmCard: {
+    hasAdminaccess: {
         type: Boolean,
         required: true
     },
@@ -29,13 +29,14 @@ const userSchema = new mongose.Schema({
     },
     role: {
         type: String,
-        enum: ['user', 'admin'],
-        default: 'user'
+        enum: ['superadmin', 'storekeeper', 'salesperson'],
+        default: 'salesperson'
     },
-    
-    timestamps: true // Date created and updated automatically
-
-});
+},  
+    {timestamps: true,}
+);
 
 //create model from schema
 const User = mongose.model('User', userSchema);
+
+module.exports = User; // Export the User model
